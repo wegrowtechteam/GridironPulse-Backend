@@ -1,6 +1,10 @@
 # Dependencies
 node_modules/
 
+# Private uploaded/seeded Data Center files
+storage/
+nfl_*.csv
+
 # Build output
 dist/
 build/

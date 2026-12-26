@@ -4,6 +4,7 @@ import { MongooseModule } from '@nestjs/mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import { AnalyticsModule } from './analytics/analytics.module';
 import { AuthModule } from './auth/auth.module';
+import { DataCenterModule } from './data-center/data-center.module';
 
 let memoryServer: MongoMemoryServer | null = null;
 
@@ -36,6 +37,7 @@ let memoryServer: MongoMemoryServer | null = null;
     }),
     AnalyticsModule,
     AuthModule,
+    DataCenterModule,
   ],
 })
 export class AppModule {}

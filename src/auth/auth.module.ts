@@ -66,6 +66,7 @@ export class AuthService {
       id: user._id.toString(),
       email: user.email,
       name: user.name,
+      role: user.role || 'USER',
       tier: user.tier,
       billingCycle: user.billingCycle,
       apiKey: user.apiKey,
@@ -91,6 +92,7 @@ export class AuthService {
     const accessToken = await this.jwtService.signAsync({
       sub: user._id.toString(),
       email: user.email,
+      role: user.role || 'USER',
       tier: user.tier,
     });
     return { accessToken, user: this.sanitizeUser(user) };
@@ -110,6 +112,7 @@ export class AuthService {
     const accessToken = await this.jwtService.signAsync({
       sub: user._id.toString(),
       email: user.email,
+      role: user.role || 'USER',
       tier: user.tier,
     });
     return { accessToken, user: this.sanitizeUser(user) };
@@ -240,6 +243,7 @@ export class AuthController {
         id: user._id.toString(),
         email: user.email,
         name: user.name,
+        role: user.role || 'USER',
         tier: user.tier,
         billingCycle: user.billingCycle,
         apiKey: user.apiKey,
@@ -286,5 +290,6 @@ export class AuthController {
   ],
   controllers: [AuthController],
   providers: [AuthService],
+  exports: [AuthService, JwtModule, MongooseModule],
 })
 export class AuthModule {}

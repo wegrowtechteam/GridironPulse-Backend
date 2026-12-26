@@ -4,6 +4,7 @@ import { HydratedDocument } from 'mongoose';
 export type UserDocument = HydratedDocument<User>;
 
 export type SubscriptionTier = 'ROOKIE' | 'VARSITY' | 'PRO_BETTOR' | 'SYNDICATE';
+export type UserRole = 'USER' | 'ADMIN';
 
 @Schema({ timestamps: true })
 export class User {
@@ -15,6 +16,13 @@ export class User {
 
   @Prop({ required: true })
   passwordHash: string;
+
+  @Prop({
+    required: true,
+    enum: ['USER', 'ADMIN'],
+    default: 'USER',
+  })
+  role: UserRole;
 
   @Prop({
     required: true,
